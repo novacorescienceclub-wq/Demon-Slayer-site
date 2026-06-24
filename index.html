@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimetsu Fan Hub | Demon Slayer Fan Site</title>
+
+  <!-- Google Fonts: a bold display font for headings, a clean font for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Our own stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= NAVIGATION BAR ================= -->
+  <!-- "navbar" stays fixed to the top of the screen and gets a background once you scroll (handled in script.js) -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-container">
+
+      <!-- Logo / Site name -->
+      <a href="#home" class="logo">
+        <span class="logo-icon">炎</span> Kimetsu<span class="logo-accent">Hub</span>
+      </a>
+
+      <!-- Nav links: hidden on mobile until the hamburger button is clicked -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active-link">Home</a>
+        <a href="#characters" class="nav-link">Characters</a>
+        <a href="#episodes" class="nav-link">Episodes</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#login" class="nav-link login-btn">Login</a>
+      </nav>
+
+      <!-- Hamburger button shown only on small screens -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <!-- Full-screen intro section with background image + overlay + animated text -->
+  <section class="hero" id="home">
+    <!-- 
+      PLACEHOLDER IMAGE NOTE:
+      Replace 'images/hero-bg.jpg' with your own fan art or official wallpaper.
+      See the "Image Guide" at the bottom of this file / the README for instructions.
+    -->
+    <div class="hero-bg" style="background-image: url('images/hero-bg.jpg');"></div>
+    <div class="hero-overlay"></div>
+
+    <!-- Floating ember/particle effect layer (animated via CSS) -->
+    <div class="embers" id="embers"></div>
+
+    <div class="hero-content">
+      <p class="hero-subtitle fade-in-up">demon slayer corps presents</p>
+      <h1 class="hero-title fade-in-up">
+        KIMETSU NO YAIBA
+        <span class="hero-title-sub">Fan Hub</span>
+      </h1>
+      <p class="hero-description fade-in-up">
+        Step into the world of Tanjiro and the Demon Slayer Corps. Explore characters,
+        relive episodes, and breathe in the flames of the Hinokami Kagura.
+      </p>
+      <div class="hero-buttons fade-in-up">
+        <a href="#characters" class="btn btn-primary">Meet the Characters</a>
+        <a href="#episodes" class="btn btn-outline">Watch Episodes</a>
+      </div>
+    </div>
+
+    <!-- Scroll-down hint at the bottom of the hero -->
+    <a href="#characters" class="scroll-hint">
+      <span class="scroll-mouse"></span>
+      <span>Scroll</span>
+    </a>
+  </section>
+
+  <!-- ================= CHARACTERS SECTION ================= -->
+  <section class="characters" id="characters">
+    <div class="section-header">
+      <p class="section-tag">The Hashira & Heroes</p>
+      <h2 class="section-title">Meet the Characters</h2>
+      <p class="section-desc">The brave demon slayers fighting to protect humanity.</p>
+    </div>
+
+    <!-- Character cards grid -->
+    <div class="character-grid">
+
+      <!-- Each .card is one character. Copy this block to add more characters. -->
+      <div class="card" data-breath="Water Breathing">
+        <div class="card-image-wrap">
+          <!-- PLACEHOLDER: replace with images/characters/tanjiro.jpg -->
+          <img src="images/characters/tanjiro.jpg" alt="Tanjiro Kamado" class="card-image" />
+          <div class="card-glow"></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Tanjiro Kamado</h3>
+          <p class="card-role">Demon Slayer Corps</p>
+          <p class="card-desc">A kind-hearted boy who became a demon slayer to save his sister, Nezuko, and avenge his family.</p>
+          <span class="card-tag">Water Breathing</span>
+        </div>
+      </div>
+
+      <div class="card" data-breath="Demon / Blood Demon Art">
+        <div class="card-image-wrap">
+          <img src="images/characters/nezuko.jpg" alt="Nezuko Kamado" class="card-image" />
+          <div class="card-glow"></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Nezuko Kamado</h3>
+          <p class="card-role">Tanjiro's Sister</p>
+          <p class="card-desc">Turned into a demon but retains her humanity, fiercely protecting her brother on his journey.</p>
+          <span class="card-tag">Blood Demon Art</span>
+        </div>
+      </div>
+
+      <div class="card" data-breath="Thunder Breathing">
+        <div class="card-image-wrap">
+          <img src="images/characters/zenitsu.jpg" alt="Zenitsu Agatsuma" class="card-image" />
+          <div class="card-glow"></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Zenitsu Agatsuma</h3>
+          <p class="card-role">Demon Slayer Corps</p>
+          <p class="card-desc">A cowardly slayer who unleashes incredible speed and power whenever he falls asleep.</p>
+          <span class="card-tag">Thunder Breathing</span>
+        </div>
+      </div>
+
+      <div class="card" data-breath="Beast Breathing">
+        <div class="card-image-wrap">
+          <img src="images/characters/inosuke.jpg" alt="Inosuke Hashibira" class="card-image" />
+          <div class="card-glow"></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Inosuke Hashibira</h3>
+          <p class="card-role">Demon Slayer Corps</p>
+          <p class="card-desc">A wild, boar-masked fighter raised in the mountains, wielding two jagged swords.</p>
+          <span class="card-tag">Beast Breathing</span>
+        </div>
+      </div>
+
+      <div class="card" data-breath="Flame Breathing">
+        <div class="card-image-wrap">
+          <img src="images/characters/rengoku.jpg" alt="Kyojuro Rengoku" class="card-image" />
+          <div class="card-glow"></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Kyojuro Rengoku</h3>
+          <p class="card-role">Flame Hashira</p>
+          <p class="card-desc">An endlessly passionate Hashira who burns bright and inspires everyone around him.</p>
+          <span class="card-tag">Flame Breathing</span>
+        </div>
+      </div>
+
+      <div class="card" data-breath="Mist Breathing">
+        <div class="card-image-wrap">
+          <img src="images/characters/giyu.jpg" alt="Giyu Tomioka" class="card-image" />
+          <div class="card-glow"></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Giyu Tomioka</h3>
+          <p class="card-role">Water Hashira</p>
+          <p class="card-desc">A quiet, reserved Hashira whose calm exterior hides deep loyalty and resolve.</p>
+          <span class="card-tag">Water Breathing</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= EPISODES SECTION ================= -->
+  <section class="episodes" id="episodes">
+    <div class="section-header">
+      <p class="section-tag">Story Arcs</p>
+      <h2 class="section-title">Episode Highlights</h2>
+      <p class="section-desc">Relive the most iconic moments of the series.</p>
+    </div>
+
+    <div class="episode-list">
+
+      <div class="episode-row">
+        <div class="episode-thumb">
+          <img src="images/episodes/ep1.jpg" alt="Cruelty Episode Thumbnail" />
+          <span class="episode-number">EP 01</span>
+        </div>
+        <div class="episode-info">
+          <h3>Cruelty</h3>
+          <p>Tanjiro returns home to find his family slaughtered by a demon, with Nezuko the only survivor — transformed into a demon herself.</p>
+        </div>
+      </div>
+
+      <div class="episode-row">
+        <div class="episode-thumb">
+          <img src="images/episodes/ep19.jpg" alt="Hinokami Episode Thumbnail" />
+          <span class="episode-number">EP 19</span>
+        </div>
+        <div class="episode-info">
+          <h3>Hinokami</h3>
+          <p>Tanjiro unleashes the legendary Hinokami Kagura dance against Muzan, revealing a power tied to his family's past.</p>
+        </div>
+      </div>
+
+      <div class="episode-row">
+        <div class="episode-thumb">
+          <img src="images/episodes/mugen-train.jpg" alt="Mugen Train Episode Thumbnail" />
+          <span class="episode-number">MOVIE</span>
+        </div>
+        <div class="episode-info">
+          <h3>Mugen Train</h3>
+          <p>The Demon Slayer Corps boards the Mugen Train, where Rengoku faces off against the powerful Upper Moon demon, Akaza.</p>
+        </div>
+      </div>
+
+      <div class="episode-row">
+        <div class="episode-thumb">
+          <img src="images/episodes/entertainment-district.jpg" alt="Entertainment District Episode Thumbnail" />
+          <span class="episode-number">ARC 03</span>
+        </div>
+        <div class="episode-info">
+          <h3>Entertainment District</h3>
+          <p>Tengen Uzui leads the team into the Entertainment District to hunt an Upper Moon demon hiding among the locals.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= GALLERY SECTION ================= -->
+  <section class="gallery" id="gallery">
+    <div class="section-header">
+      <p class="section-tag">Fan Art & Stills</p>
+      <h2 class="section-title">Gallery</h2>
+      <p class="section-desc">A collection of moments from the Demon Slayer universe.</p>
+    </div>
+
+    <!-- Simple responsive image grid. Click an image to open it bigger (lightbox in script.js) -->
+    <div class="gallery-grid" id="galleryGrid">
+      <img src="images/gallery/gallery-1.jpg" alt="Gallery image 1" class="gallery-img" />
+      <img src="images/gallery/gallery-2.jpg" alt="Gallery image 2" class="gallery-img" />
+      <img src="images/gallery/gallery-3.jpg" alt="Gallery image 3" class="gallery-img" />
+      <img src="images/gallery/gallery-4.jpg" alt="Gallery image 4" class="gallery-img" />
+      <img src="images/gallery/gallery-5.jpg" alt="Gallery image 5" class="gallery-img" />
+      <img src="images/gallery/gallery-6.jpg" alt="Gallery image 6" class="gallery-img" />
+      <img src="images/gallery/gallery-7.jpg" alt="Gallery image 7" class="gallery-img" />
+      <img src="images/gallery/gallery-8.jpg" alt="Gallery image 8" class="gallery-img" />
+    </div>
+  </section>
+
+  <!-- Lightbox overlay used to show a bigger version of a clicked gallery image -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img src="" alt="Expanded gallery image" id="lightboxImg" />
+  </div>
+
+  <!-- ================= LOGIN SECTION ================= -->
+  <!-- This is a front-end-only demo form. It does not actually create accounts or send data anywhere. -->
+  <section class="login-section" id="login">
+    <div class="login-card">
+      <h2>Slayer Login</h2>
+      <p class="login-sub">Sign in to join the Demon Slayer Corps community (demo form only).</p>
+
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="e.g. tanjiro_kamado" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required />
+
+        <button type="submit" class="btn btn-primary full-width">Log In</button>
+      </form>
+
+      <p class="login-msg" id="loginMsg"></p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p>Fan-made tribute site for educational purposes only. Demon Slayer: Kimetsu no Yaiba is © Koyoharu Gotouge / Shueisha / Ufotable.</p>
+    <p>Built with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <!-- "Back to top" floating button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- Our JavaScript file (loaded at the end so the HTML is ready first) -->
+  <script src="script.js"></script>
+</body>
+</html>

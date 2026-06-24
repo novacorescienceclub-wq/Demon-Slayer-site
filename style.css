@@ -1,0 +1,914 @@
+/* =====================================================
+   KIMETSU FAN HUB — STYLESHEET
+   A dark, anime-inspired theme for a Demon Slayer fan site.
+   Organized in sections — use Ctrl+F to jump to a section name.
+===================================================== */
+
+/* ---------- 1. CSS VARIABLES (THEME COLORS) ----------
+   Change these values to re-theme the entire site in seconds. */
+:root {
+  --color-bg: #0c0c10;              /* main background, near-black */
+  --color-bg-alt: #14141a;          /* slightly lighter background for sections */
+  --color-card: #1a1a22;            /* card background */
+  --color-text: #f1efe9;            /* main text color (warm white) */
+  --color-text-dim: #b8b5ac;        /* secondary/dimmer text */
+  --color-accent: #e0382c;          /* signature "demon slayer red" */
+  --color-accent-2: #14a37f;        /* water-breathing teal/green accent */
+  --color-accent-gold: #e8b339;     /* sun/flame gold accent */
+  --shadow-glow: 0 0 25px rgba(224, 56, 44, 0.45);
+
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Poppins', sans-serif;
+
+  --transition-fast: 0.25s ease;
+  --transition-medium: 0.45s ease;
+}
+
+/* ---------- 2. RESET & BASE STYLES ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* makes width/height calculations predictable */
+}
+
+html {
+  scroll-behavior: smooth; /* smooth scrolling when clicking nav links */
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden; /* prevents horizontal scroll from animations */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, li {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* Reusable section header styling (used by Characters, Episodes, Gallery) */
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+}
+
+.section-tag {
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 0.75rem;
+}
+
+.section-desc {
+  color: var(--color-text-dim);
+  font-size: 1rem;
+}
+
+/* Reusable buttons */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(224, 56, 44, 0.35);
+}
+
+.btn-primary:hover {
+  background: #ff4636;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(224, 56, 44, 0.5);
+}
+
+.btn-outline {
+  border: 2px solid var(--color-text);
+  color: var(--color-text);
+}
+
+.btn-outline:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+  transform: translateY(-3px);
+}
+
+.full-width {
+  width: 100%;
+  text-align: center;
+}
+
+/* ---------- 3. NAVIGATION BAR ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.2rem 0;
+  background: transparent;
+  transition: background var(--transition-medium), padding var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+/* Added by JavaScript once the user scrolls down (see script.js) */
+.navbar.scrolled {
+  background: rgba(12, 12, 16, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 0.7rem 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.logo-icon {
+  color: var(--color-accent);
+}
+
+.logo-accent {
+  color: var(--color-accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  position: relative;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  padding: 0.3rem 0;
+  transition: color var(--transition-fast);
+}
+
+/* Animated underline that grows on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width var(--transition-fast);
+}
+
+.nav-link:hover::after,
+.nav-link.active-link::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+}
+
+.login-btn {
+  background: var(--color-accent);
+  padding: 0.5rem 1.2rem;
+  border-radius: 5px;
+  color: #fff !important;
+}
+
+.login-btn::after {
+  display: none; /* no underline animation on the button-style link */
+}
+
+.login-btn:hover {
+  background: #ff4636;
+  color: #fff !important;
+}
+
+/* Hamburger menu — hidden on desktop, shown on mobile via media query below */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 3px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: all var(--transition-fast);
+}
+
+/* Hamburger animates into an "X" when menu is open (class added by JS) */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ---------- 4. HERO SECTION ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: #1a1a22; /* fallback color shows if image is missing */
+  /* Slow "breathing" zoom animation on the background image */
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+/* Dark gradient overlay so text stays readable over any background image */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 16, 0.55) 0%,
+    rgba(12, 12, 16, 0.75) 60%,
+    rgba(12, 12, 16, 0.95) 100%
+  );
+}
+
+/* Floating ember particles container — individual embers are created by script.js */
+.embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ember {
+  position: absolute;
+  bottom: -10px;
+  width: 5px;
+  height: 5px;
+  background: var(--color-accent-gold);
+  border-radius: 50%;
+  opacity: 0.8;
+  box-shadow: 0 0 8px var(--color-accent-gold);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(20px);
+    opacity: 0;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 1.5rem;
+}
+
+.hero-subtitle {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-accent-gold);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1.1;
+  text-shadow: 0 0 30px rgba(224, 56, 44, 0.5);
+}
+
+.hero-title-sub {
+  display: block;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  color: var(--color-accent);
+  margin-top: 0.5rem;
+  letter-spacing: 4px;
+}
+
+.hero-description {
+  margin: 1.5rem auto;
+  color: var(--color-text-dim);
+  font-size: 1.05rem;
+  max-width: 600px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+/* Fade-up entrance animation applied to hero text elements (staggered via JS/nth-child) */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease forwards;
+}
+
+.hero-subtitle.fade-in-up { animation-delay: 0.2s; }
+.hero-title.fade-in-up { animation-delay: 0.4s; }
+.hero-description.fade-in-up { animation-delay: 0.6s; }
+.hero-buttons.fade-in-up { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll-down hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-dim);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.scroll-mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid var(--color-text-dim);
+  border-radius: 14px;
+  position: relative;
+}
+
+.scroll-mouse::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: scrollDot 1.6s ease infinite;
+}
+
+@keyframes scrollDot {
+  0% { opacity: 1; top: 6px; }
+  100% { opacity: 0; top: 18px; }
+}
+
+/* ---------- 5. CHARACTERS SECTION ---------- */
+.characters {
+  padding: 6rem 1.5rem;
+  background: var(--color-bg);
+}
+
+.character-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+
+  /* These elements fade/slide in as they enter the viewport (class toggled by script.js) */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow var(--transition-medium);
+}
+
+.card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-glow);
+}
+
+.card-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #25252e; /* fallback color while image loads / if missing */
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-medium);
+}
+
+.card:hover .card-image {
+  transform: scale(1.08);
+}
+
+/* Subtle colored glow that appears across the image on hover */
+.card-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(224, 56, 44, 0.35) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.card:hover .card-glow {
+  opacity: 1;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-name {
+  font-size: 1.3rem;
+  margin-bottom: 0.2rem;
+}
+
+.card-role {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.8rem;
+}
+
+.card-desc {
+  color: var(--color-text-dim);
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+
+.card-tag {
+  display: inline-block;
+  background: rgba(224, 56, 44, 0.12);
+  border: 1px solid rgba(224, 56, 44, 0.4);
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+}
+
+/* ---------- 6. EPISODES SECTION ---------- */
+.episodes {
+  padding: 6rem 1.5rem;
+  background: var(--color-bg-alt);
+}
+
+.episode-list {
+  max-width: 950px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.episode-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--color-card);
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, border-color var(--transition-fast);
+}
+
+.episode-row.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.episode-row:hover {
+  border-color: var(--color-accent);
+  transform: translateX(8px);
+}
+
+.episode-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 140px;
+  height: 90px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #25252e;
+}
+
+.episode-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-medium);
+}
+
+.episode-row:hover .episode-thumb img {
+  transform: scale(1.1);
+}
+
+.episode-number {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--color-accent-gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.episode-info h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.episode-info p {
+  color: var(--color-text-dim);
+  font-size: 0.9rem;
+}
+
+/* ---------- 7. GALLERY SECTION ---------- */
+.gallery {
+  padding: 6rem 1.5rem;
+  background: var(--color-bg);
+}
+
+.gallery-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #25252e;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+
+.gallery-img.in-view {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery-img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 25px rgba(224, 56, 44, 0.4);
+  filter: brightness(1.1);
+}
+
+/* Lightbox (fullscreen preview when a gallery image is clicked) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: none; /* shown via JS by switching to "flex" */
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 2rem;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(224, 56, 44, 0.4);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: 2.5rem;
+  color: #fff;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.lightbox-close:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- 8. LOGIN SECTION ---------- */
+.login-section {
+  padding: 6rem 1.5rem;
+  background: var(--color-bg-alt);
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  background: var(--color-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.login-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.login-sub {
+  color: var(--color-text-dim);
+  font-size: 0.88rem;
+  margin-bottom: 1.8rem;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 0.4rem;
+}
+
+.login-card label {
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
+  margin-top: 0.6rem;
+}
+
+.login-card input {
+  background: #0c0c10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color var(--transition-fast);
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.login-card button {
+  margin-top: 1.5rem;
+}
+
+.login-msg {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: var(--color-accent-2);
+  min-height: 1.2rem;
+}
+
+/* ---------- 9. FOOTER ---------- */
+.footer {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background: var(--color-bg);
+  color: var(--color-text-dim);
+  font-size: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer p {
+  margin-bottom: 0.3rem;
+}
+
+/* ---------- 10. BACK TO TOP BUTTON ---------- */
+.back-to-top {
+  position: fixed;
+  bottom: 1.8rem;
+  right: 1.8rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(224, 56, 44, 0.4);
+  z-index: 900;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+}
+
+/* Shown by JS once the user scrolls past the hero */
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #ff4636;
+}
+
+/* =====================================================
+   11. RESPONSIVE / MOBILE STYLES
+   Breakpoints: 1024px (tablets), 768px (small tablets/large phones), 480px (phones)
+===================================================== */
+
+/* ----- Tablets ----- */
+@media (max-width: 1024px) {
+  .character-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ----- Small tablets / large phones ----- */
+@media (max-width: 768px) {
+
+  /* Turn the nav into a slide-in mobile menu */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: min(75%, 300px);
+    background: rgba(12, 12, 16, 0.98);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.2rem;
+    transition: right var(--transition-medium);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Shown when JS adds the "open" class to #navLinks */
+  .nav-links.open {
+    right: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .character-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .episode-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .episode-thumb {
+    width: 100%;
+    height: 160px;
+  }
+}
+
+/* ----- Phones ----- */
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+
+  .gallery-img {
+    height: 140px;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+  }
+
+  .login-card {
+    padding: 1.8rem;
+  }
+
+  .back-to-top {
+    width: 40px;
+    height: 40px;
+    bottom: 1.2rem;
+    right: 1.2rem;
+  }
+}
